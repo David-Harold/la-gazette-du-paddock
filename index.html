@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>La Gazette du Paddock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:wght@700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css" />
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <span class="header-flag" aria-hidden="true">&#9873;</span>
+            <div>
+                <h1>La Gazette du Paddock</h1>
+                <p class="header-sub">Understand why each race unfolded as it did</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <section class="card race-picker" aria-label="Race selector">
+            <div class="picker-fields">
+                <div class="field-group">
+                    <label for="season-select">Season</label>
+                    <select id="season-select">
+                        <option value="">Select a season</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="race-select">Grand Prix</label>
+                    <select id="race-select" disabled>
+                        <option value="">Select a Grand Prix</option>
+                    </select>
+                </div>
+            </div>
+            <div id="picker-status" class="picker-status"  role="status" aria-live="polite"></div>
+        </section>
+
+        <div id="race-heading" class="race-heading" hidden></div>
+
+        <section class="card panel" id="timeline-panel" hidden aria-label="Strategy timeline">
+            <h2 class="panel-title">Strategy Timeline</h2>
+            <div class="panel-status" id="timeline-status" role="status" aria-live="polite"></div>
+            <div id="timeline-container" class="panel-body"></div>
+        </section>
+
+        <section class="card panel" id="table-panel" hidden aria-label="Strategy table">
+            <h2 class="panel-title">Strategy Table</h2>
+            <div class="panel-status" id="table-status" role="status" aria-live="polite"></div>
+            <div id="table-container" class="panel-body"></div>
+        </section>
+
+        <section class="card panel" id="verdict-panel" hidden aria-label="Strategy verdict">
+            <h2 class="panel-title">Strategy Verdict</h2>
+            <div class="panel-status" id="verdict-status" role="status" aria-live="polite"></div>
+            <div id="verdict-container" class="panel-body"></div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            Data provided by 
+            <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>
+            and 
+            <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a>
+        </p>
+    </footer>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+:root {
+    --paper: #f4efe3;
+    --paper-dark: #e9e1cf;
+    --card: #fbf8f0;
+    --ink: #1c1a16;
+    --ink-soft: #4a463e;
+    --accent: #8b1a1a;
+    --up: #1f6b35;
+    --unknown: #9a958a;
+    --soft: #d62f27;
+    --medium: #e6b800;
+    --hard: #fbfbf6;
+    --intermediate: #2c9b4b;
+    --wet: #1f68c9;
+    --masthead: "UnifrakturMaguntia", serif;
+    --headline: "Playfair Display", Georgia, serif;
+    --body: "Libre Baskerville", Georgia, serif;
+    --radio: "Special Elite", "Courier New", monospace;
+    --double: 4px double var(--ink); 
+}
+* { 
+    box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 0.95rem/1.6 var(--body); 
+}
+a { color: var(--accent); }
+.header-inner, .main-content, .site-footer { 
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 0 1.25rem; 
+}
+
+.site-header {
+    border-bottom: var(--double);
+    padding: 1.25rem 0 0.75rem;
+    text-align: center;
+}
+
+.header-inner { 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-flag {
+    font-size: 2.5rem;
+    color: var(--accent);
+}
+
+.site-header h1 {
+    margin: 0;
+    font: 400 clamp(2.4rem, 8vw, 5rem)/1.1 var(--masthead); 
+}
+
+.header-sub {
+    margin: 0.25rem 0 0;
+    padding-top: 0.3rem;
+    border-top: 1px solid var(--ink);
+    font-style: italic;
+}
+
+.card { 
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--card); 
+    border: 1px solid
+    var(--ink); 
+}
+
+.panel-title {
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.3rem;
+    border-bottom: var(--double);
+    font: 700 1.3rem var(--headline);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.picker-fields, .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1 1 14rem;
+}
+
+label, th, .verdict-small {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+select, input {
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    padding: 0.45rem 0.6rem; 
+}
+
+.filters {
+    margin-bottom: 1rem;
+}
+
+.filter {
+    flex: 1 1 12rem;
+}
+
+select:disabled {
+    opacity: 0.55;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.picker-status, .panel-status {
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    border-left: 5px solid var(--ink);
+    font-family: var(--radio);
+}
+
+.picker-status:empty, .panel-status:empty {
+    display: none
+}
+[data-tone="error"] { border-color: var(--accent); color: var(--accent); }
+[data-tone="warn"] { border-color: var(--medium); }
+
+.race-heading {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.race-heading h2 { 
+    margin: 0;
+    font: 900 clamp(1.9rem, 5vw, 3.2rem)/1.1 var(--headline);
+}
+
+.race-heading p { 
+    margin: 0.3rem 0 0;
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border-block: 2px solid var(--ink);
+}
+
+.strategy-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    border-bottom: 1px solid var(--ink);
+}
+
+.sort {
+    width: 100%;
+    padding: 0.5rem;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    white-space: nowrap;    
+}
+
+.sort::after {
+    content: " ↕"; opacity: 0.35; 
+}
+
+[aria-sort="ascending"] .sort::after {
+    content: " ▲"; 
+    opacity: 1;
+}
+
+[aria-sort="descending"] .sort::after {
+    content: " ▼"; 
+    opacity: 1
+}
+
+td {
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px dotted var(--ink-soft); white-space: nowrap;
+}
+
+tbody tr:nth-child(even) { 
+    background: var(--paper-dark);
+}
+
+.driver, .timeline-label {
+    border-left: 5px solid var(--team, var(--unknown));
+}
+
+.driver, .gained { 
+    font-weight: 700; 
+}
+
+.num { 
+    font-variant-numeric: tabular-nums;
+}
+
+.dnf, .timeline-out {
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+.up {
+    color: var(--up);
+}
+
+.down {
+    color: var(--accent);
+}
+
+.chip { 
+    display: inline-grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    margin-right: 0.2rem;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.compound-soft {
+    background: var(--soft); 
+    color: #fff;
+}
+   
+.compound-medium {
+    background: var(--medium);
+}
+
+.compound-hard { 
+    background: var(--hard);
+}
+
+.compound-intermediate {
+    background: var(--intermediate);
+    color: #fff;
+}
+
+.compound-wet {
+    background: var(--wet);
+    color: #fff;
+}
+
+.compound-unknown {
+    background: var(--unknown);
+    color: #fff;
+}
+
+.timeline-row {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.3rem;
+}
+
+.timeline-label {
+    padding-left: 0.4rem; 
+    font-size: 0.8rem; 
+    white-space: nowrap;
+     overflow: hidden; 
+     text-overflow: ellipsis;
+}
+
+.timeline-track {
+    display: flex;
+    align-items: center; 
+    height: 1.3rem;
+    border: 1px solid var(--ink-soft);
+}
+
+.stint {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+.after-pit {
+    border-left: 4px solid var(--ink);
+}
+
+.timeline-out {
+    margin-left: 0.4rem;
+    font-size: 0.7rem;
+}
+
+.verdict-lead {
+    font-size: 1.1rem;
+}
+
+.verdict-lead::first-letter {
+    float: left;
+    margin: 0.06em 0.1em 0 0;
+    font: 900 3.4em/0.8 var(--headline);
+    color: var(--accent);
+}
+
+.verdict-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+}
+
+.verdict-card { 
+    padding-top: 0.5rem;
+    border-top: var(--double);
+}
+
+.verdict-card h3 {
+    margin: 0;
+    font: 700 1.05rem var(--headline);
+}
+
+.verdict-card p {
+    margin: 0.2rem 0;
+}
+
+.verdict-avg {
+    font: 900 2.1rem/1 var(--headline);
+}
+
+.verdict-small {
+    color: var(--ink-soft);
+}
+
+.site-footer {
+    padding-block: 1rem 2rem;
+    border-top: var(--double);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--ink-soft)
+}
+
+@media (max-width: 640px) {
+    .header-flag { 
+        display: none;
+    }
+    .card {
+        padding:0.9rem;
+    }
+    .timeline-row {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+    }
+}
+ 
