@@ -4,7 +4,7 @@
 
 Pick any Formula 1 race since 2023 and La Gazette shows every driver's tyre strategy, how many places each one gained or lost, and which strategy won the day.
 
-- **Demo video (≤ 2 min):** _ADD LINK_
+- **Demo video (≤ 2 min):** https://youtu.be/QJk9uADFmcM
 - **Live site:** https://www.builtbykoffi.tech
 - **Repository:** https://github.com/David-Harold/la-gazette-du-paddock
 
